@@ -116,7 +116,7 @@ export default function Footer2({ style, className, noMotion, noMargin, setFoote
           <ul role='presentation' className='inline-flex flex-wrap justify-center'>
             <li>{financialInfo[locale] || financialInfo.en}</li>
             <li className="pl-1 ">
-              | Powered By <Link className="underline" href={'https://www.ywdesign.co'} rel="noopener noreferrer">ywdesign.co</Link>
+              | Powered By <Link className="underline" href={`https://ywdesign.co/${['en', 'fr', 'nl'].includes(locale) ? locale : 'nl'}`} rel="noopener noreferrer">ywdesign.co</Link>
             </li>
           </ul>
         </div>
