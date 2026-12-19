@@ -423,10 +423,19 @@ export default function CardCarousel({ categories }) {
       />
     <div data-transition="bottom-bar" className="fixed bottom-0 left-0 right-0 z-40 flex justify-between items-center pl-1 pr-6 sm:px-6 md:px-10 pb-5 md:pb-7 pointer-events-none">
         <AsciiMarkers activeIndex={activeIndex} total={TOTAL_REAL} visible={1} />
-      <span className="font-mono text-xs md:text-sm text-foreground/60 whitespace-nowrap">
-        <span className="hidden sm:inline">Brussels — Antwerp — Belgium</span>
-        <span className="sm:hidden">Belgium</span>
+      <span className="flex flex-col items-end gap-1 font-mono text-xs md:text-sm text-foreground/60 whitespace-nowrap">
+        <span>
+          <span className="hidden sm:inline">Brussels — Antwerp — Belgium</span>
+          <span className="sm:hidden">Belgium</span>
         </span>
+        <a
+          href={`https://ywdesign.co/${['en', 'fr', 'nl'].includes(locale) ? locale : 'nl'}`}
+          className="pointer-events-auto text-[10px] md:text-xs text-foreground/40 hover:text-foreground/80 transition-colors duration-200"
+          title="Web design & development: YWdesign"
+        >
+          site by ywdesign.co
+        </a>
+      </span>
     </div>
       <ScrollHint visible={scrollHintVisible} />
     </div>
