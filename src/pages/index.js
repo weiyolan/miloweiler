@@ -11,8 +11,17 @@ import socialMeta from "@/utils/socialMeta";
 import { jsonLd, website, business, person } from "@/utils/structuredData";
 import Link from "next/link";
 import CategoryDescriptions from "@/sections/CategoryDescriptions";
+import imageUrlBuilder from "@sanity/image-url";
 
 const CardCarousel = dynamic(() => import("@/components/carousel/CardCarousel"), { ssr: false });
+
+// Same URL recipe as SanityImage (next-sanity-image loader, quality 80) and the
+// widths next/image picks for the carousel's sizes, so the server-rendered
+// preload is the exact file the client-only carousel requests.
+const CARD_SIZES = "(max-width: 768px) 90vw, 80vw";
+const CARD_WIDTHS = [640, 750, 1080, 1200, 1920];
+const cardSrc = (image, width) =>
+  imageUrlBuilder(client).image(image._ref).auto("format").quality(80).fit("clip").width(width).url();
 
 const SLUG_TO_QUERY_KEY = {
   'highlighted': 'highlighted',
@@ -63,6 +72,17 @@ export default function Home({ categories, seo }) {
         <link rel="alternate" hrefLang="fr" href={canonicalUrl('fr', '/')} />
         <link rel="alternate" hrefLang="nl" href={canonicalUrl('nl', '/')} />
         <link rel="alternate" hrefLang="x-default" href={canonicalUrl('en', '/')} />
+        {/* The carousel renders client-side only: preload the front card so the LCP image
+            starts downloading with the HTML instead of after hydration. */}
+        {localizedCategories[0]?.image?._ref && (
+          <link
+            rel="preload"
+            as="image"
+            imageSrcSet={CARD_WIDTHS.map((w) => `${cardSrc(localizedCategories[0].image, w)} ${w}w`).join(", ")}
+            imageSizes={CARD_SIZES}
+            fetchpriority="high"
+          />
+        )}
         {socialMeta({ title: socialTitle, description: pageSeo.description, url: canonicalUrl(locale, '/'), image: pageSeo.image, imageAlt: 'Milo Weiler Photography', locale })}
       </Head>
       <script
@@ -77,7 +97,21 @@ export default function Home({ categories, seo }) {
           <ul>
             {localizedCategories.map((cat) => (
               <li key={cat.slug}>
-                <Link href={cat.href}>{cat.label}</Link>
+                <Link href={cat.href}>
+                  {/* Real <img> in the HTML for Google Images; sizes="1px" makes browsers fetch only the 16px variant. */}
+                  {cat.image?._ref && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={cardSrc(cat.image, 1200)}
+                      srcSet={`${cardSrc(cat.image, 16)} 16w, ${cardSrc(cat.image, 1200)} 1200w`}
+                      sizes="1px"
+                      alt={cat.alt || cat.label}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  {cat.label}
+                </Link>
                 {cat.description ? <p>{cat.description}</p> : null}
               </li>
             ))}

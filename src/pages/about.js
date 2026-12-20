@@ -1703,7 +1703,7 @@ overscroll-behavior: none;
               className={"opacity-0 top-[25vh] "}
             />
           ) : (
-            <BackgroundSplit type="top" amount={10} src1="/images/milo.jpg" height="h-[115vh]" animationName={"page5"} className={"opacity-0 top-[25vh]"} />
+            <BackgroundSplit type="top" amount={10} src1="/images/milo.jpg" alt1={{ en: 'Photographer Milo Weiler on a ladder with his camera', nl: 'Fotograaf Milo Weiler op een ladder met zijn camera', fr: 'Le photographe Milo Weiler sur une échelle avec son appareil' }[locale] || 'Photographer Milo Weiler on a ladder with his camera'} height="h-[115vh]" animationName={"page5"} className={"opacity-0 top-[25vh]"} />
           )}
           <BackgroundSplit
             type="both"

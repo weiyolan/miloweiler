@@ -58,6 +58,11 @@ const nextConfig = withPWA({
       { source: "/personal", destination: "/personal-work", permanent: true },
       { source: "/projects/:category/:slug", destination: "/:category/:slug", permanent: true },
       { source: "/projects/:category", destination: "/:category", permanent: true },
+      // Legacy URLs that still get Search Console impressions / backlinks (they 404'd).
+      { source: "/hire-me", destination: "/contact", permanent: true },
+      { source: "/portfolio", destination: "/", permanent: true },
+      { source: "/commissioned/jaarbeeld-2024", destination: "/events", permanent: true },
+      { source: "/gallery/a-personal-collection", destination: "/personal-work", permanent: true },
       ...projectRedirects,
     ];
   },

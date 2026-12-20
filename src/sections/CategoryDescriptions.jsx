@@ -47,7 +47,7 @@ export default function CategoryDescriptions({ descriptions, labels }) {
       className="w-full px-6 sm:px-10 lg:px-16 xl:px-24 py-20 sm:py-28 bg-background text-foreground force-dark hidden"
     >
       <h2 className="cat-desc-heading font-serif font-extrabold text-2xl sm:text-3xl lg:text-4xl mb-12 sm:mb-16">
-        Our Work
+        {{ en: 'Our Work', nl: 'Ons werk', fr: 'Nos réalisations' }[locale] || 'Our Work'}
       </h2>
 
       <div className="cat-desc-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px border border-foreground/10">
@@ -73,7 +73,7 @@ export default function CategoryDescriptions({ descriptions, labels }) {
                 </p>
               )}
               <span className="mt-auto pt-4 font-sans text-xs tracking-widest uppercase text-foreground/70 group-hover:text-foreground/70 transition-colors duration-300">
-                View work →
+                {{ en: 'View work', nl: 'Bekijk het werk', fr: 'Voir le travail' }[locale] || 'View work'} →
               </span>
             </Link>
           );
