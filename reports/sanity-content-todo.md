@@ -13,17 +13,15 @@ Already done in your drafts (Dec 20, not published): French titles ("Distinction
 "Mon travail", "Une philosophie argentique") and NL/FR link texts. **Just review and publish
 the three drafts, then deploy.**
 
-## 2. About intro photos — alt text (Studio → "Main page intro")
-7 of the 9 photos have an alt text of just a space. Describe who/what is in each one
-(in all three languages), like the two that are already done ("Adele and Tamino",
-"Tamino playing guitar"). Photos 1, 2, 3, 4, 6, 8 and 9 need one.
+## 2. Other drafts waiting for you (Dec 20, not published)
+Review and publish each one; names in alt texts are yours to add where you know them.
+- **Main page intro** — alt texts for photos 1, 2, 3, 4, 6, 8, 9 (EN · NL · FR), describing
+  what is visible (no names).
+- **Category names** — Set Photography description (nl): "set fotografie" → "setfotografie".
+- **Project "Alive"** — credit "Blaui" → "Bluai".
+- **Contact page photo** — alt "Portrait pictore" → "Portrait picture".
 
-## 3. Small fixes
-- Homepage, Set Photography description (nl): "set fotografie" → "setfotografie".
-- Project "Alive" (set photography): heading says "by Blaui" → "by Bluai".
-- Contact page photo alt: "Portrait pictore" → "Portrait picture".
-- Project slug `talvez-Ão` has a garbled character (should probably be `talvez-ao`). If you
-  change the slug, tell Yolan so he can add a redirect from the old URL.
+Not a bug: the slug `talvez-Ão` is the artist's real name (Ão), so it stays.
 
 ## 4. Search Console (Google)
 - Sitemaps: delete the 4 old `www.miloweiler.com` sitemaps from 2022; keep only
