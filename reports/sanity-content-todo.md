@@ -9,11 +9,9 @@ Products, Portraits and Fine Art each have an **unpublished draft** from May 202
 replaces the old 2024 text ("Recent Recognition", "The Work", "An Analogue Philosophy"),
 already written in EN · NL · FR. The live site still shows the 2024 versions, which have
 no Dutch at all — publishing the drafts (then deploying) fixes the empty Dutch headings.
-Before publishing, three small gaps in the drafts:
-- "Recent Recognition" (`mainPageSTU`): the **French title is empty** → e.g. "Distinctions récentes".
-- "The Work" (`mainPageDOC`): French title typo "Mon travaille" → **"Mon travail"**.
-- Link texts on all three: Dutch is empty and French says "Ask Offer" / "High Quality Prints" →
-  nl: "Vraag een offerte" / "Prints van hoge kwaliteit" · fr: "Demander un devis" / "Tirages de haute qualité".
+Already done in your drafts (Dec 20, not published): French titles ("Distinctions récentes",
+"Mon travail", "Une philosophie argentique") and NL/FR link texts. **Just review and publish
+the three drafts, then deploy.**
 
 ## 2. About intro photos — alt text (Studio → "Main page intro")
 7 of the 9 photos have an alt text of just a space. Describe who/what is in each one
